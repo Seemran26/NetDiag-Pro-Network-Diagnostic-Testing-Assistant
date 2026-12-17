@@ -1,3 +1,4 @@
+
 name: NetDiag Pro CI
 
 on:
@@ -28,12 +29,37 @@ jobs:
       - name: Run Pytest
         run: python -m pytest -v
 
+      - name: Start FastAPI backend
+        run: |
+          python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8002 > backend.log 2>&1 &
+
+      - name: Wait for backend health check
+        run: |
+          for i in {1..15}; do
+            if curl --fail --silent http://127.0.0.1:8002/health; then
+              echo "Backend is ready!"
+              exit 0
+            fi
+            echo "Waiting for backend..."
+            sleep 2
+          done
+
+          echo "Backend failed to start."
+          cat backend.log
+          exit 1
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Postman CLI
+        run: npm install -g postman-cli
+
+      - name: Run Postman API Automation Tests
+        run: postman collection run ./postman/NetDiag-Pro-API-Tests.postman_collection.json
 
       - name: Install frontend dependencies
         working-directory: frontend

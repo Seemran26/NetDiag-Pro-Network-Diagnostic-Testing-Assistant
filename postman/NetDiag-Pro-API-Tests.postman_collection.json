@@ -1,0 +1,862 @@
+{
+  "info": {
+    "_postman_id": "138e406d-0897-4d86-9343-888a2293a926",
+    "name": "NetDiag Pro - API Automation Tests",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60786335",
+    "_collection_link": "https://go.postman.co/collection/60786335-138e406d-0897-4d86-9343-888a2293a926?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "postman-echo.com/get",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Post data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "postman-echo.com/post",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "post"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "http://127.0.0.1:8002/health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Health API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Health API returns healthy status\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql(\"healthy\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/health",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://127.0.0.1:8002/api/diagnostics/dns",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"DNS API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"DNS resolution is successful\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"DNS response contains IP addresses\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.ip_addresses).to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/diagnostics/dns?domain=google.com",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "diagnostics",
+            "dns"
+          ],
+          "query": [
+            {
+              "key": "domain",
+              "value": "google.com"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://127.0.0.1:8002/api/diagnostics/tcp",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"TCP API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"TCP connection is successful\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"TCP response contains host and port\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.host).to.eql(\"google.com\");",
+              "    pm.expect(response.port).to.eql(443);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/diagnostics/tcp?host=google.com&port=443",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "diagnostics",
+            "tcp"
+          ],
+          "query": [
+            {
+              "key": "host",
+              "value": "google.com"
+            },
+            {
+              "key": "port",
+              "value": "443"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://127.0.0.1:8002/api/diagnostics/http",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"HTTP request is successful\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"Website returns HTTP status code 200\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status_code).to.eql(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains response time\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.response_time_ms).to.be.a(\"number\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/diagnostics/http?url=https://www.google.com",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "diagnostics",
+            "http"
+          ],
+          "query": [
+            {
+              "key": "url",
+              "value": "https://www.google.com"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://127.0.0.1:8002/api/diagnostics/combined",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Combined API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Overall diagnostic status is successful\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"DNS diagnostic passed\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.diagnostics.dns.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"TCP diagnostic passed\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.diagnostics.tcp.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"HTTP diagnostic passed\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.diagnostics.http.status).to.eql(\"success\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/diagnostics/combined?url=https://www.google.com",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "diagnostics",
+            "combined"
+          ],
+          "query": [
+            {
+              "key": "url",
+              "value": "https://www.google.com"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://127.0.0.1:8002/api/diagnostics/history",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"History API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"History response contains total records\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.total_records).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"History response contains an array\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.history).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"History records contain required fields\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    if (response.history.length > 0) {",
+              "        const record = response.history[0];",
+              "",
+              "        pm.expect(record).to.have.property(\"url\");",
+              "        pm.expect(record).to.have.property(\"status\");",
+              "        pm.expect(record).to.have.property(\"created_at\");",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/diagnostics/history",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "diagnostics",
+            "history"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://127.0.0.1:8002/api/diagnostics/report",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Report API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Report response is HTML\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"<!DOCTYPE html>\");",
+              "});",
+              "",
+              "pm.test(\"Report contains NetDiag Pro title\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"NetDiag Pro\");",
+              "});",
+              "",
+              "pm.test(\"Report contains diagnostic results\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"DNS Resolution\");",
+              "    pm.expect(pm.response.text()).to.include(\"TCP Connectivity\");",
+              "    pm.expect(pm.response.text()).to.include(\"HTTP Availability\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/diagnostics/report?url=https://www.google.com",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "diagnostics",
+            "report"
+          ],
+          "query": [
+            {
+              "key": "url",
+              "value": "https://www.google.com"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DNS Diagnostic",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"DNS API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"DNS resolution is successful\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"DNS response contains IP addresses\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.ip_addresses).to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/diagnostics/dns?domain=google.com",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "diagnostics",
+            "dns"
+          ],
+          "query": [
+            {
+              "key": "domain",
+              "value": "google.com"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TCP Diagnostic",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"TCP API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"TCP connection is successful\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"TCP response contains host and port\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.host).to.eql(\"google.com\");",
+              "    pm.expect(response.port).to.eql(443);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/diagnostics/tcp?host=google.com&port=443",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "diagnostics",
+            "tcp"
+          ],
+          "query": [
+            {
+              "key": "host",
+              "value": "google.com"
+            },
+            {
+              "key": "port",
+              "value": "443"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "HTTP Diagnostic",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"HTTP request is successful\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"Website returns HTTP status code 200\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status_code).to.eql(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains response time\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.response_time_ms).to.be.a(\"number\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/diagnostics/http?url=https://www.google.com",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "diagnostics",
+            "http"
+          ],
+          "query": [
+            {
+              "key": "url",
+              "value": "https://www.google.com"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Combined Diagnostics",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Combined API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Overall diagnostic status is successful\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"DNS diagnostic passed\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.diagnostics.dns.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"TCP diagnostic passed\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.diagnostics.tcp.status).to.eql(\"success\");",
+              "});",
+              "",
+              "pm.test(\"HTTP diagnostic passed\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.diagnostics.http.status).to.eql(\"success\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/diagnostics/combined?url=https://www.google.com",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "diagnostics",
+            "combined"
+          ],
+          "query": [
+            {
+              "key": "url",
+              "value": "https://www.google.com"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Diagnostic History",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"History API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"History response contains total records\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.total_records).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"History response contains an array\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.history).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"History records contain required fields\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    if (response.history.length > 0) {",
+              "        const record = response.history[0];",
+              "",
+              "        pm.expect(record).to.have.property(\"url\");",
+              "        pm.expect(record).to.have.property(\"status\");",
+              "        pm.expect(record).to.have.property(\"created_at\");",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/diagnostics/history",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "diagnostics",
+            "history"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "HTML Report",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Report API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Report response is HTML\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"<!DOCTYPE html>\");",
+              "});",
+              "",
+              "pm.test(\"Report contains NetDiag Pro title\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"NetDiag Pro\");",
+              "});",
+              "",
+              "pm.test(\"Report contains diagnostic results\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"DNS Resolution\");",
+              "    pm.expect(pm.response.text()).to.include(\"TCP Connectivity\");",
+              "    pm.expect(pm.response.text()).to.include(\"HTTP Availability\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/api/diagnostics/report?url=https://www.google.com",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "api",
+            "diagnostics",
+            "report"
+          ],
+          "query": [
+            {
+              "key": "url",
+              "value": "https://www.google.com"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Health API returns status 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Health API returns healthy status\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql(\"healthy\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8002/health",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8002",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
